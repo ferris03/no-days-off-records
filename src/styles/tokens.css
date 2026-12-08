@@ -1,0 +1,13 @@
+/* Look B — picked by DayOff 2026-12-08. Red sampled from the DJ Day Off logo. */
+:root {
+  --bg: #1f1f1f;
+  --bg-deep: #0b0b0b;
+  --fg: #f4f4f4;
+  --accent: #da423c;
+  --on-accent: #f4f4f4;
+  --muted: #9a9a9a;
+  --line: #333333;
+  --font-display: 'Montserrat', 'Arial Black', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+}

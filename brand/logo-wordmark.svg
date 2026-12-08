@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 684 200" role="img" aria-label="No Days Off Records">
+  <!-- shortcut: live text needs Montserrat installed/loaded; outline to paths before sending to print or a designer -->
+  <style>.d{font-family:Montserrat,'Arial Black',sans-serif;font-weight:900;font-size:96px;letter-spacing:-2px}.r{font-family:Montserrat,'Arial Black',sans-serif;font-weight:800;font-size:28px;letter-spacing:16px}</style>
+  <text x="0" y="96" class="d" fill="#f4f4f4">NO DAYS <tspan fill="#da423c">OFF</tspan></text>
+  <rect x="0" y="122" width="680" height="6" fill="#da423c"/>
+  <text x="2" y="182" class="r" fill="#f4f4f4" textLength="676" lengthAdjust="spacing">RECORDS</text>
+</svg>

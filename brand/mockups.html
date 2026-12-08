@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>No Days Off Records — look options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Bebas+Neue&family=Inter:wght@400;600&family=Space+Mono:wght@400;700&family=Montserrat:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #1a1a1a; color: #eee; font-family: Inter, system-ui, sans-serif; padding: 32px; }
+  h1.page { font: 600 14px/1 Inter, sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #999; margin-bottom: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 32px; }
+  .opt { background: var(--bg); color: var(--fg); border-radius: 6px; overflow: hidden; }
+  .tag { font: 700 12px/1 Inter, sans-serif; letter-spacing: .15em; padding: 12px 20px; background: var(--accent); color: var(--on-accent); }
+
+  .hero { padding: 40px 24px 32px; border-bottom: 1px solid var(--line); position: relative; }
+  .clock { font-family: var(--mono); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 28px; }
+  .clock b { color: var(--accent); }
+  .word { font-family: var(--display); font-size: 68px; line-height: .88; text-transform: uppercase; letter-spacing: var(--tracking); }
+  .word span { color: var(--accent); }
+  .sub { font-family: var(--mono); font-size: 13px; margin-top: 18px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .btns { display: flex; gap: 8px; margin-top: 24px; flex-wrap: wrap; }
+  .btn { font: 600 13px/1 var(--body); padding: 12px 16px; border: 2px solid var(--fg); text-transform: uppercase; letter-spacing: .06em; }
+  .btn.p { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+  .card { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 24px; border-bottom: 1px solid var(--line); align-items: center; }
+  .art { aspect-ratio: 1; background: var(--fg); color: var(--bg); display: grid; place-items: center; font-family: var(--display); font-size: 34px; position: relative; }
+  .art::after { content: ""; position: absolute; inset: 8px; border: 2px solid var(--accent); }
+  .cat { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  .title { font-family: var(--display); font-size: 28px; text-transform: uppercase; line-height: 1; margin: 6px 0; letter-spacing: var(--tracking); }
+  .meta { font-size: 13px; color: var(--muted); }
+
+  .post-wrap { padding: 24px; }
+  .post { aspect-ratio: 1; background: var(--accent); color: var(--on-accent); padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+  .post .top { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; font-weight: 700; }
+  .post .big { font-family: var(--display); font-size: 64px; line-height: .85; text-transform: uppercase; letter-spacing: var(--tracking); }
+  .post .bot { font-family: var(--mono); font-size: 12px; display: flex; justify-content: space-between; border-top: 2px solid var(--on-accent); padding-top: 10px; }
+
+  .A { --bg:#0b0b0b; --fg:#f4f4f4; --accent:#da423c; --on-accent:#0b0b0b; --muted:#8a8a8a; --line:#262626;
+       --display:Anton, sans-serif; --body:Inter, sans-serif; --mono:'Space Mono', monospace; --tracking:.01em; }
+  .B { --bg:#1f1f1f; --fg:#f4f4f4; --accent:#da423c; --on-accent:#f4f4f4; --muted:#9a9a9a; --line:#333;
+       --display:Montserrat, sans-serif; --body:Inter, sans-serif; --mono:'Space Mono', monospace; --tracking:-.01em; }
+  .B .word, .B .title, .B .post .big { font-weight: 900; } .B .word { font-size: 52px; line-height: .95; } .B .post .big { font-size: 52px; }
+  .C { --bg:#da423c; --fg:#0b0b0b; --accent:#0b0b0b; --on-accent:#da423c; --muted:#5a1a17; --line:#b7362f;
+       --display:'Bebas Neue', sans-serif; --body:Inter, sans-serif; --mono:'Space Mono', monospace; --tracking:.02em; }
+  .C .word { font-size: 80px; } .C .post .big { font-size: 76px; } .C .art { background:#0b0b0b; color:#da423c; } .C .art::after { border-color:#da423c; }
+  .C .word span { color: #f4f4f4; }
+</style>
+</head>
+<body>
+<h1 class="page">No Days Off Records · pick a look · A, B or C</h1>
+<div class="grid">
+
+<section class="opt A">
+  <div class="tag">A · BLACK + LOGO RED · TALL CONDENSED TYPE</div>
+  <div class="hero">
+    <div class="clock"><span>DALLAS, TX</span><b>● 24/7/365</b><span>EST. 2026</span></div>
+    <div class="word">No Days<br><span>Off</span> Records</div>
+    <div class="sub">House · Tech House · EDM</div>
+    <div class="btns"><span class="btn p">NDO001 — Coming Soon</span><span class="btn">Radio Ep. 1</span></div>
+  </div>
+  <div class="card"><div class="art">NDO</div><div><div class="cat">NDO001</div><div class="title">First Release</div><div class="meta">DayOff · Out 2027</div></div></div>
+  <div class="post-wrap"><div class="post"><div class="top"><span>NDO001</span><span>OUT NOW</span></div><div class="big">Clock<br>In.</div><div class="bot"><span>DAYOFF</span><span>@NODAYSOFFRECORDS</span></div></div></div>
+</section>
+
+<section class="opt B">
+  <div class="tag">B · CHARCOAL + LOGO RED · HEAVY TYPE LIKE YOUR LOGO</div>
+  <div class="hero">
+    <div class="clock"><span>DALLAS, TX</span><b>● 24/7/365</b><span>EST. 2026</span></div>
+    <div class="word">No Days<br><span>Off</span> Records</div>
+    <div class="sub">House · Tech House · EDM</div>
+    <div class="btns"><span class="btn p">NDO001 — Coming Soon</span><span class="btn">Radio Ep. 1</span></div>
+  </div>
+  <div class="card"><div class="art">NDO</div><div><div class="cat">NDO001</div><div class="title">First Release</div><div class="meta">DayOff · Out 2027</div></div></div>
+  <div class="post-wrap"><div class="post"><div class="top"><span>NDO001</span><span>OUT NOW</span></div><div class="big">Clock<br>In.</div><div class="bot"><span>DAYOFF</span><span>@NODAYSOFFRECORDS</span></div></div></div>
+</section>
+
+<section class="opt C">
+  <div class="tag">C · RED-FIRST + BLACK · LOUD POSTER STYLE</div>
+  <div class="hero">
+    <div class="clock"><span>DALLAS, TX</span><b>● 24/7/365</b><span>EST. 2026</span></div>
+    <div class="word">No Days<br><span>Off</span> Records</div>
+    <div class="sub">House · Tech House · EDM</div>
+    <div class="btns"><span class="btn p">NDO001 — Coming Soon</span><span class="btn">Radio Ep. 1</span></div>
+  </div>
+  <div class="card"><div class="art">NDO</div><div><div class="cat">NDO001</div><div class="title">First Release</div><div class="meta">DayOff · Out 2027</div></div></div>
+  <div class="post-wrap"><div class="post"><div class="top"><span>NDO001</span><span>OUT NOW</span></div><div class="big">Clock<br>In.</div><div class="bot"><span>DAYOFF</span><span>@NODAYSOFFRECORDS</span></div></div></div>
+</section>
+
+</div>
+</body>
+</html>
