@@ -33,3 +33,14 @@ test('storeLinks orders Beatport, Spotify, Apple, Bandcamp and ignores presave',
   const links = { bandcamp: 'https://b', apple: 'https://a', presave: 'https://p', beatport: 'https://bp', spotify: 'https://s' };
   assert.deepEqual(storeLinks(r('NDO001', '2026-10-01', links)).map(l => l.label), ['Beatport', 'Spotify', 'Apple Music', 'Bandcamp']);
 });
+
+import { todayISO } from '../src/lib/catalog.js';
+
+test('todayISO uses Dallas time, not UTC', () => {
+  // 03:00 UTC on Dec 9 is 9pm Dec 8 in Dallas
+  assert.equal(todayISO(new Date('2026-12-09T03:00:00Z')), '2026-12-08');
+});
+
+test('release dated tomorrow-in-UTC is not out yet in Dallas evening', () => {
+  assert.deepEqual(releasedOnly([r('NDO001', '2026-12-09')], new Date('2026-12-09T03:00:00Z')), []);
+});

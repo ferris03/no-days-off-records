@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import events from '../data/events.json';
-import { fmtDate } from '../lib/catalog.js';
-const today = new Date().toLocaleDateString('en-CA');
+import { fmtDate, todayISO } from '../lib/catalog.js';
+const today = todayISO();
 const soon = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
 const past = events.filter((e) => e.date < today).sort((a, b) => b.date.localeCompare(a.date));
 ---

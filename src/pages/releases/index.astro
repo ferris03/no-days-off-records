@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ReleaseCard from '../../components/ReleaseCard.astro';
 import releases from '../../data/releases.json';
+import site from '../../data/site.json';
 import { releasedOnly, upcoming } from '../../lib/catalog.js';
 const out = releasedOnly(releases);
 const soon = upcoming(releases);
@@ -10,6 +11,6 @@ const soon = upcoming(releases);
   {soon.length > 0 && (<><h2>Coming soon</h2><div class="grid">{soon.map((r) => <ReleaseCard release={r} upcoming />)}</div></>)}
   <h2>Catalogue</h2>
   {out.length ? <div class="grid">{out.map((r) => <ReleaseCard release={r} />)}</div>
-    : <p class="empty">First release coming soon. Join the <a href="/">Discord</a> or follow <a href="https://www.instagram.com/nodaysoffrecords/">@nodaysoffrecords</a> to hear it first.</p>}
+    : <p class="empty">First release coming soon. Join the <a href={site.social.discord}>Discord</a> or follow <a href={site.social.instagram}>@nodaysoffrecords</a> to hear it first.</p>}
 </Base>
 <style>.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }</style>

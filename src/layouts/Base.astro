@@ -2,7 +2,7 @@
 import '../styles/tokens.css';
 import site from '../data/site.json';
 
-const { title, description = `${site.name} — ${site.tagline}. ${site.city}.`, image = '/favicon.svg' } = Astro.props;
+const { title, description = `${site.name} — ${site.tagline}. ${site.city}.`, image = '/og.png' } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
 const nav = [['Releases', '/releases/'], ['Radio', '/radio/'], ['Artists', '/artists/'], ['Events', '/events/'], ['Demos', '/demos/']];
 const here = Astro.url.pathname;

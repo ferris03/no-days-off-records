@@ -5,7 +5,7 @@ Everything on the site comes from the JSON files in `src/data/`. You never touch
 > Easiest way: open Claude Code in this folder and say "add NDO001 to the site" with the details.
 
 ## Add a release
-1. Put the artwork in `public/art/` as a square JPG, at least 1400×1400, named like `ndo001.jpg`.
+1. Put the artwork in `public/art/` as a square **JPG or PNG** (not SVG, because link previews can't show it), at least 1400×1400, named like `ndo001.jpg`.
 2. Add an entry to `src/data/releases.json`:
 
 ```json
@@ -28,7 +28,7 @@ Everything on the site comes from the JSON files in `src/data/`. You never touch
 ```
 
 - **Before release day:** add only `presave`. The site shows "Out [date]" with a Pre-save button.
-- **On release day:** add the store links. The release becomes the home-page feature on its date.
+- **On release day:** add the store links. On its date the release becomes the home-page feature by itself, because the site rebuilds every night just after midnight Dallas time.
 - Leave out any link you don't have yet. Empty buttons never show.
 
 ## Add a radio episode

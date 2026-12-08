@@ -1,20 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro';
 import releases from '../../data/releases.json';
-import { storeLinks, fmtDate } from '../../lib/catalog.js';
+import { storeLinks, fmtDate, todayISO } from '../../lib/catalog.js';
 
 export function getStaticPaths() {
   return releases.map((release) => ({ params: { cat: release.cat.toLowerCase() }, props: { release } }));
 }
 const { release } = Astro.props;
-const isOut = release.date <= new Date().toLocaleDateString('en-CA');
+const isOut = release.date <= todayISO();
 const links = storeLinks(release);
 ---
 <Base title={`${release.title} — ${release.artists.join(', ')}`} description={`${release.cat}: ${release.title} by ${release.artists.join(', ')} on No Days Off Records.`} image={release.artwork}>
   <article class="rel">
     <img src={release.artwork} alt={`${release.title} artwork`} width="560" height="560" />
     <div>
-      <p class="cat">{release.cat} · {isOut ? 'OUT NOW' : `OUT ${fmtDate(release.date).toUpperCase()}`}</p>
+      <p class="cat">{release.cat} · {isOut ? `OUT NOW · ${fmtDate(release.date).toUpperCase()}` : `OUT ${fmtDate(release.date).toUpperCase()}`}</p>
       <h1>{release.title}</h1>
       <p class="kicker">{release.artists.join(', ')}</p>
       <div class="btns">

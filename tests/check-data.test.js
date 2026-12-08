@@ -49,3 +49,27 @@ test('site email must look like an email', () => {
 });
 
 test('shipped data files are valid', () => assert.deepEqual(validate(loadAll()), []));
+
+test('impossible date is an error', () => {
+  const d = good(); d.releases[0].date = '2026-13-45';
+  assert.ok(validate(d).some(e => e.includes('date')));
+});
+
+test('link without https:// is an error', () => {
+  const d = good(); d.releases[0].links.beatport = 'www.beatport.com/x';
+  assert.ok(validate(d).some(e => e.includes('https') && e.includes('beatport')));
+});
+
+test('missing artwork file is an error', () => {
+  assert.ok(validate(good(), { exists: () => false }).some(e => e.includes('artwork')));
+});
+
+test('artwork must be jpg or png for share previews', () => {
+  const d = good(); d.releases[0].artwork = '/art/ndo001.svg';
+  assert.ok(validate(d).some(e => e.includes('artwork') && /jpg|png/i.test(e)));
+});
+
+test('radio episode without a number is an error', () => {
+  const d = good(); delete d.radio[0].ep;
+  assert.ok(validate(d).some(e => e.includes('ep')));
+});
