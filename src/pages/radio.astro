@@ -10,7 +10,7 @@ const eps = [...radio].sort((a, b) => b.ep - a.ep);
   <p class="kicker">Monthly. House, tech house and whatever's moving the floor.</p>
   {eps.map((e) => (
     <section class="ep">
-      <h3>Ep. {e.ep}</h3>
+      <h3>Episode {e.ep}</h3>
       <p class="small">{fmtDate(e.date)}</p>
       <SoundCloud url={e.soundcloud} title={e.title} />
     </section>

@@ -14,9 +14,10 @@ const links = storeLinks(release);
   <article class="rel">
     <img src={release.artwork} alt={`${release.title} artwork`} width="560" height="560" />
     <div>
-      <p class="cat">{release.cat} · {isOut ? `OUT NOW · ${fmtDate(release.date).toUpperCase()}` : `OUT ${fmtDate(release.date).toUpperCase()}`}</p>
+      <p class="cat">{release.cat}</p>
+      <p class="small">{isOut ? `Out now. Released ${fmtDate(release.date)}.` : `Out ${fmtDate(release.date)}.`}</p>
       <h1>{release.title}</h1>
-      <p class="kicker">{release.artists.join(', ')}</p>
+      <p class="kicker">{release.artists.join(' & ')}</p>
       <div class="btns">
         {!isOut && release.links?.presave && <a class="btn primary" href={release.links.presave}>Pre-save</a>}
         {links.map((l, i) => <a class={isOut && i === 0 ? 'btn primary' : 'btn'} href={l.url}>{l.label}</a>)}

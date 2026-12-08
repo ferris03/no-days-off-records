@@ -11,35 +11,49 @@ const out = releasedOnly(releases);
 const next = upcoming(releases)[0];
 const latest = out[0];
 const latestEp = [...radio].sort((a, b) => b.ep - a.ep)[0];
+const nextLine = next ? `${next.cat}, out ${fmtDate(next.date)}` : latest ? `${latest.cat} is out now` : 'NDO001, coming soon';
 ---
-<Base description={`${site.name} — independent house & tech house label from ${site.city}. Releases, No Days Off Radio and demos.`}>
+<Base description={`${site.name}: independent ${site.tagline.replace(/^H/, 'h')} from ${site.city}. Releases, No Days Off Radio and demos.`}>
+  <!-- Run the entrance only for a visible page, so a paused or hidden tab never leaves the headline invisible. -->
+  <script is:inline>if (document.visibilityState === 'visible') document.documentElement.classList.add('anim');</script>
   <section class="hero">
-    <div class="clock"><span>{site.city.toUpperCase()}</span><b>● 24/7/365</b><span>EST. {site.founded}</span></div>
-    <h1>No Days<br /><span class="accent">Off</span> Records</h1>
-    <p class="kicker">{site.tagline}</p>
-    {latest ? (
-      <div class="feature">
-        <img src={latest.artwork} alt={`${latest.title} artwork`} width="320" height="320" />
-        <div>
-          <p class="cat">{latest.cat} · OUT NOW</p>
-          <h2 class="ft">{latest.title}</h2>
-          <p class="small">{latest.artists.join(', ')} · {fmtDate(latest.date)}</p>
-          <div class="btns">{storeLinks(latest).map((l, i) => <a class={i === 0 ? 'btn primary' : 'btn'} href={l.url}>{l.label}</a>)}</div>
-        </div>
-      </div>
-    ) : next ? (
+    <div class="hero-copy">
+      <h1 aria-label="No Days Off Records">
+        <span class="line" style="--i:0">No days</span>
+        <span class="line accent" style="--i:1">off</span>
+        <span class="line" style="--i:2">records</span>
+      </h1>
+      <p class="lede">Independent {site.tagline.replace(/^H/, 'h')} from {site.city}. Run by <a href="/artists/#dayoff">DayOff</a>. The floor doesn't take a day off, so neither do we.</p>
+    </div>
+
+    <aside class="timecard" aria-label="Label status">
+      <div class="tc-top"><span class="mark">NO DAYS <span>OFF</span></span><span class="tc-no">Card 001</span></div>
+      <dl>
+        <div><dt>Dallas time</dt><dd><span class="clock" id="ndo-clock" role="timer">24/7/365</span></dd></div>
+        <div><dt>Status</dt><dd><span class="dot" aria-hidden="true"></span>On the clock</dd></div>
+        <div><dt>Next release</dt><dd>{nextLine}</dd></div>
+        {latestEp && <div><dt>Latest radio</dt><dd><a href="/radio/">Episode {latestEp.ep}</a></dd></div>}
+      </dl>
       <div class="btns">
-        {next.links?.presave && <a class="btn primary" href={next.links.presave}>Pre-save {next.cat}</a>}
-        <a class={next.links?.presave ? 'btn' : 'btn primary'} href={`/releases/${next.cat.toLowerCase()}/`}>{next.cat} — Out {fmtDate(next.date)}</a>
-        <a class="btn" href="/radio/">No Days Off Radio</a>
+        {next?.links?.presave ? <a class="btn primary" href={next.links.presave}>Pre-save {next.cat}</a>
+          : latest ? <a class="btn primary" href={`/releases/${latest.cat.toLowerCase()}/`}>Listen to {latest.cat}</a>
+          : <a class="btn primary" href={site.social.discord}>Hear it first on Discord</a>}
+        <a class="btn" href="/radio/">Play the radio</a>
       </div>
-    ) : (
-      <div class="btns">
-        <span class="btn primary" aria-live="polite">NDO001 — First release coming soon</span>
-        <a class="btn" href="/radio/">No Days Off Radio</a>
-      </div>
-    )}
+    </aside>
   </section>
+
+  {latest && (
+    <section class="feature">
+      <img src={latest.artwork} alt={`${latest.title} artwork`} width="420" height="420" />
+      <div>
+        <p class="cat">{latest.cat}</p>
+        <h2 class="ft">{latest.title}</h2>
+        <p class="kicker">{latest.artists.join(' & ')}. Out now.</p>
+        <div class="btns">{storeLinks(latest).map((l, i) => <a class={i === 0 ? 'btn primary' : 'btn'} href={l.url}>{l.label}</a>)}</div>
+      </div>
+    </section>
+  )}
 
   {next && latest && (
     <section>
@@ -50,32 +64,84 @@ const latestEp = [...radio].sort((a, b) => b.ep - a.ep)[0];
 
   {latestEp && (
     <section>
-      <h2>No Days Off <span class="accent">Radio</span></h2>
-      <p class="kicker">Ep. {latestEp.ep} · {fmtDate(latestEp.date)}</p>
+      <h2>No Days Off Radio</h2>
+      <p class="kicker">Episode {latestEp.ep}, {fmtDate(latestEp.date)}. A monthly mix of what's moving the floor.</p>
       <div class="player"><SoundCloud url={latestEp.soundcloud} title={latestEp.title} /></div>
-      <div class="btns"><a class="btn" href="/radio/">All episodes</a></div>
+      <p class="more"><a href="/radio/">All episodes</a></p>
     </section>
   )}
 
   <section class="join">
     <h2>Clock in.</h2>
-    <p>New music, radio drops and label nights land in the Discord first.</p>
+    <p>New music, radio and label nights hit the Discord first.</p>
     <div class="btns"><a class="btn primary" href={site.social.discord}>Join the Discord</a><a class="btn" href="/demos/">Send a demo</a></div>
   </section>
 </Base>
 
+<script>
+  const el = document.getElementById('ndo-clock');
+  if (el) {
+    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    const tick = () => { el.textContent = fmt.format(new Date()); };
+    tick();
+    setInterval(tick, 1000);
+  }
+  // If the browser paused the entrance (throttled or background view), jump it to the end so nothing stays hidden.
+  setTimeout(() => document.getAnimations().forEach((a) => a.finish()), 2000);
+</script>
+
 <style>
-  .hero { padding: 48px 0 24px; border-bottom: 1px solid var(--line); }
-  .hero .clock { margin-bottom: 32px; }
-  .hero h1 { font-size: clamp(56px, 13vw, 150px); line-height: 0.88; margin-bottom: 18px; }
-  .feature { display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: 28px; align-items: center; margin-top: 32px; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); gap: 56px; align-items: end; padding: 72px 0 32px; }
+  /* sized so "RECORDS" fits its column at every width */
+  h1 { font-size: clamp(56px, 8.2vw, 120px); line-height: 0.86; letter-spacing: -0.035em; white-space: nowrap; }
+  @media (max-width: 900px) { h1 { font-size: clamp(40px, 14.6vw, 132px); } }
+  .line { display: block; overflow: hidden; }
+  :global(.anim) .line { animation: rise .7s cubic-bezier(.2, .7, .1, 1) both; animation-delay: calc(var(--i) * 90ms); }
+  @keyframes rise { from { clip-path: inset(100% 0 0 0); transform: translateY(24%); } to { clip-path: inset(0 0 0 0); transform: none; } }
+  .lede { font-size: clamp(18px, 1.6vw, 21px); color: var(--muted); margin-top: 28px; max-width: 44ch; }
+  .lede a { color: var(--fg); }
+
+  .timecard { background: var(--fg); color: var(--bg-deep); padding: 22px 22px 24px; border-top: 10px solid var(--accent); box-shadow: 10px 10px 0 var(--accent); }
+  :global(.anim) .timecard { animation: stamp .45s cubic-bezier(.3, 1.4, .5, 1) .45s both; }
+  @keyframes stamp { from { opacity: 0; transform: rotate(-3deg) scale(1.06); } to { opacity: 1; transform: none; } }
+  .tc-top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--bg-deep); padding-bottom: 12px; }
+  .tc-top .mark { font-size: 18px; }
+  .tc-no { font-family: var(--font-mono); font-size: 13px; }
+  dl { margin: 0; }
+  dl > div { display: grid; grid-template-columns: 9.5em 1fr; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid #c9c9c9; }
+  dt { font-size: 14px; color: #555; }
+  dd { margin: 0; font-weight: 700; }
+  dd a { color: inherit; }
+  .clock { font-family: var(--font-mono); font-size: 30px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); margin-right: 8px; }
+  .timecard .btns { margin-top: 20px; }
+  .timecard .btn { border-color: var(--bg-deep); }
+  .timecard .btn:hover { background: var(--bg-deep); color: var(--fg); }
+  .timecard .btn.primary:hover { border-color: var(--bg-deep); }
+
+  .feature { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 40px; align-items: center; margin-top: 96px; }
   .feature img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-  .ft { margin: 8px 0; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
-  .player { margin-top: 16px; }
-  .join { margin-top: 56px; padding: 32px; background: var(--accent); color: var(--on-accent); }
-  .join h2 { margin-top: 0; }
+  .ft { margin: 10px 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px; }
+  .player { margin-top: 24px; }
+  .more { margin-top: 16px; font-weight: 600; }
+
+  .join { margin-top: 112px; padding: 48px; background: var(--accent); color: var(--on-accent); }
+  .join h2 { margin: 0 0 12px; font-size: clamp(44px, 8vw, 96px); }
+  .join p { font-size: 19px; }
   .join .btn { border-color: var(--on-accent); }
   .join .btn.primary { background: var(--bg-deep); border-color: var(--bg-deep); color: var(--fg); }
-  @media (max-width: 640px) { .feature { grid-template-columns: 1fr; } }
+  .join .btn:hover, .join .btn.primary:hover { background: var(--fg); border-color: var(--fg); color: var(--bg-deep); }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-top: 40px; }
+    .timecard { margin-right: 10px; }
+  }
+  @media (max-width: 640px) {
+    .feature { grid-template-columns: 1fr; gap: 24px; margin-top: 72px; }
+    .join { padding: 32px 22px; margin-top: 80px; }
+    dl > div { grid-template-columns: 8em minmax(0, 1fr); }
+    .clock { font-size: 26px; }
+  }
+  @media (max-width: 380px) { dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
 </style>
