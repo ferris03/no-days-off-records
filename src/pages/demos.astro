@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+const subject = encodeURIComponent('Demo — [Artist name] — [Track title]');
+const body = encodeURIComponent('Artist name:\nCity:\nPrivate SoundCloud link (downloads off):\nGenre / BPM:\nInstagram:\nAnything else:\n');
+---
+<Base title="Demos" description="Send your house and tech house demos to No Days Off Records.">
+  <h2>Send a <span class="accent">demo</span></h2>
+  <p class="lead">We sign house, tech house and club-ready EDM. Original music only.</p>
+  <ol class="rules">
+    <li><strong>Private SoundCloud link only.</strong> No attachments, no Dropbox folders.</li>
+    <li><strong>1–3 finished tracks.</strong> Your best, not your newest.</li>
+    <li><strong>Originals only.</strong> No unlicensed remixes or edits — we can't release them.</li>
+    <li><strong>Tell us who you are.</strong> Name, city, and where we can hear you play.</li>
+    <li><strong>Give it two weeks.</strong> We listen to everything. If it's a fit, we'll reach out.</li>
+  </ol>
+  <div class="btns"><a class="btn primary" href={`mailto:${site.email}?subject=${subject}&body=${body}`}>Email your demo</a></div>
+  <p class="small">Or write to <a href={`mailto:${site.email}`}>{site.email}</a></p>
+</Base>
+<style>
+  .lead { font-size: 18px; max-width: 60ch; }
+  .rules { padding-left: 22px; line-height: 1.7; max-width: 64ch; }
+  .rules li { margin-bottom: 8px; }
+</style>

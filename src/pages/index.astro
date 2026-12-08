@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import SoundCloud from '../components/SoundCloud.astro';
+import ReleaseCard from '../components/ReleaseCard.astro';
+import site from '../data/site.json';
+import releases from '../data/releases.json';
+import radio from '../data/radio.json';
+import { releasedOnly, upcoming, storeLinks, fmtDate } from '../lib/catalog.js';
+
+const out = releasedOnly(releases);
+const next = upcoming(releases)[0];
+const latest = out[0];
+const latestEp = [...radio].sort((a, b) => b.ep - a.ep)[0];
+---
+<Base description={`${site.name} — independent house & tech house label from ${site.city}. Releases, No Days Off Radio and demos.`}>
+  <section class="hero">
+    <div class="clock"><span>{site.city.toUpperCase()}</span><b>● 24/7/365</b><span>EST. {site.founded}</span></div>
+    <h1>No Days<br /><span class="accent">Off</span> Records</h1>
+    <p class="kicker">{site.tagline}</p>
+    {latest ? (
+      <div class="feature">
+        <img src={latest.artwork} alt={`${latest.title} artwork`} width="320" height="320" />
+        <div>
+          <p class="cat">{latest.cat} · OUT NOW</p>
+          <h2 class="ft">{latest.title}</h2>
+          <p class="small">{latest.artists.join(', ')} · {fmtDate(latest.date)}</p>
+          <div class="btns">{storeLinks(latest).map((l, i) => <a class={i === 0 ? 'btn primary' : 'btn'} href={l.url}>{l.label}</a>)}</div>
+        </div>
+      </div>
+    ) : next ? (
+      <div class="btns">
+        {next.links?.presave && <a class="btn primary" href={next.links.presave}>Pre-save {next.cat}</a>}
+        <a class={next.links?.presave ? 'btn' : 'btn primary'} href={`/releases/${next.cat.toLowerCase()}/`}>{next.cat} — Out {fmtDate(next.date)}</a>
+        <a class="btn" href="/radio/">No Days Off Radio</a>
+      </div>
+    ) : (
+      <div class="btns">
+        <span class="btn primary" aria-live="polite">NDO001 — First release coming soon</span>
+        <a class="btn" href="/radio/">No Days Off Radio</a>
+      </div>
+    )}
+  </section>
+
+  {next && latest && (
+    <section>
+      <h2>Next up</h2>
+      <div class="grid"><ReleaseCard release={next} upcoming /></div>
+    </section>
+  )}
+
+  {latestEp && (
+    <section>
+      <h2>No Days Off <span class="accent">Radio</span></h2>
+      <p class="kicker">Ep. {latestEp.ep} · {fmtDate(latestEp.date)}</p>
+      <div class="player"><SoundCloud url={latestEp.soundcloud} title={latestEp.title} /></div>
+      <div class="btns"><a class="btn" href="/radio/">All episodes</a></div>
+    </section>
+  )}
+
+  <section class="join">
+    <h2>Clock in.</h2>
+    <p>New music, radio drops and label nights land in the Discord first.</p>
+    <div class="btns"><a class="btn primary" href={site.social.discord}>Join the Discord</a><a class="btn" href="/demos/">Send a demo</a></div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding: 48px 0 24px; border-bottom: 1px solid var(--line); }
+  .hero .clock { margin-bottom: 32px; }
+  .hero h1 { font-size: clamp(56px, 13vw, 150px); line-height: 0.88; margin-bottom: 18px; }
+  .feature { display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: 28px; align-items: center; margin-top: 32px; }
+  .feature img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .ft { margin: 8px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; }
+  .player { margin-top: 16px; }
+  .join { margin-top: 56px; padding: 32px; background: var(--accent); color: var(--on-accent); }
+  .join h2 { margin-top: 0; }
+  .join .btn { border-color: var(--on-accent); }
+  .join .btn.primary { background: var(--bg-deep); border-color: var(--bg-deep); color: var(--fg); }
+  @media (max-width: 640px) { .feature { grid-template-columns: 1fr; } }
+</style>

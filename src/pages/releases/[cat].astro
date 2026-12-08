@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import releases from '../../data/releases.json';
+import { storeLinks, fmtDate } from '../../lib/catalog.js';
+
+export function getStaticPaths() {
+  return releases.map((release) => ({ params: { cat: release.cat.toLowerCase() }, props: { release } }));
+}
+const { release } = Astro.props;
+const isOut = release.date <= new Date().toLocaleDateString('en-CA');
+const links = storeLinks(release);
+---
+<Base title={`${release.title} — ${release.artists.join(', ')}`} description={`${release.cat}: ${release.title} by ${release.artists.join(', ')} on No Days Off Records.`} image={release.artwork}>
+  <article class="rel">
+    <img src={release.artwork} alt={`${release.title} artwork`} width="560" height="560" />
+    <div>
+      <p class="cat">{release.cat} · {isOut ? 'OUT NOW' : `OUT ${fmtDate(release.date).toUpperCase()}`}</p>
+      <h1>{release.title}</h1>
+      <p class="kicker">{release.artists.join(', ')}</p>
+      <div class="btns">
+        {!isOut && release.links?.presave && <a class="btn primary" href={release.links.presave}>Pre-save</a>}
+        {links.map((l, i) => <a class={isOut && i === 0 ? 'btn primary' : 'btn'} href={l.url}>{l.label}</a>)}
+      </div>
+      {release.tracks?.length > 0 && (
+        <ol class="tracks">{release.tracks.map((t) => <li><span>{t.title}{t.mix && ` (${t.mix})`}</span>{t.length && <span class="small">{t.length}</span>}</li>)}</ol>
+      )}
+      {release.credits && <p class="small">{release.credits}</p>}
+      {release.embed && <iframe title={`${release.title} player`} class="embed" src={release.embed} loading="lazy" height="166" width="100%" frameborder="0"></iframe>}
+    </div>
+  </article>
+</Base>
+<style>
+  .rel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; padding-top: 32px; align-items: start; }
+  .rel img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  h1 { font-size: clamp(36px, 6vw, 64px); margin: 10px 0; }
+  .tracks { padding-left: 20px; margin-top: 28px; }
+  .tracks li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .embed { margin-top: 24px; }
+  @media (max-width: 720px) { .rel { grid-template-columns: 1fr; gap: 24px; } }
+</style>

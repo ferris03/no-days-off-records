@@ -1,0 +1,16 @@
+---
+import { fmtDate } from '../lib/catalog.js';
+const { release, upcoming = false } = Astro.props;
+---
+<a class="rc" href={`/releases/${release.cat.toLowerCase()}/`}>
+  <img src={release.artwork} alt={`${release.title} artwork`} width="400" height="400" loading="lazy" />
+  <span class="cat">{release.cat}</span>
+  <span class="rt">{release.title}</span>
+  <span class="small">{release.artists.join(', ')} · {upcoming ? `Out ${fmtDate(release.date)}` : fmtDate(release.date)}</span>
+</a>
+<style>
+  .rc { display: flex; flex-direction: column; gap: 6px; text-decoration: none; }
+  .rc img { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--bg-deep); outline: 1px solid var(--line); }
+  .rc:hover img { outline: 3px solid var(--accent); }
+  .rt { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: 20px; line-height: 1; }
+</style>

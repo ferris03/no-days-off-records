@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import events from '../data/events.json';
+import { fmtDate } from '../lib/catalog.js';
+const today = new Date().toLocaleDateString('en-CA');
+const soon = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+const past = events.filter((e) => e.date < today).sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base title="Events" description="No Days Off label nights and shows.">
+  <h2>Label nights</h2>
+  {soon.length ? <ul class="ev">{soon.map((e) => (
+    <li><span class="cat">{fmtDate(e.date)}</span><strong>{e.title}</strong><span>{e.venue}</span>{e.url && <a class="btn primary" href={e.url}>Tickets</a>}</li>
+  ))}</ul> : <p class="empty">The first No Days Off night in Dallas is coming. Join the Discord to hear first.</p>}
+  {past.length > 0 && (<><h2>Past</h2><ul class="ev past">{past.map((e) => <li><span class="cat">{fmtDate(e.date)}</span><strong>{e.title}</strong><span>{e.venue}</span></li>)}</ul></>)}
+</Base>
+<style>
+  .ev { list-style: none; padding: 0; margin: 0; }
+  .ev li { display: grid; grid-template-columns: 130px 1fr 1fr auto; gap: 16px; align-items: center; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .past { color: var(--muted); }
+  @media (max-width: 640px) { .ev li { grid-template-columns: 1fr; gap: 6px; } }
+</style>

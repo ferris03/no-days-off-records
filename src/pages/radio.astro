@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import SoundCloud from '../components/SoundCloud.astro';
+import radio from '../data/radio.json';
+import { fmtDate } from '../lib/catalog.js';
+const eps = [...radio].sort((a, b) => b.ep - a.ep);
+---
+<Base title="No Days Off Radio" description="No Days Off Radio — a monthly house and tech house mix from DayOff.">
+  <h2>No Days Off <span class="accent">Radio</span></h2>
+  <p class="kicker">Monthly. House, tech house and whatever's moving the floor.</p>
+  {eps.map((e) => (
+    <section class="ep">
+      <h3>Ep. {e.ep}</h3>
+      <p class="small">{fmtDate(e.date)}</p>
+      <SoundCloud url={e.soundcloud} title={e.title} />
+    </section>
+  ))}
+</Base>
+<style>.ep { margin-top: 36px; } .ep h3 { font-size: 26px; } .ep .small { margin: 6px 0 12px; }</style>

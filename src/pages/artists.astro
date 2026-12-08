@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import artists from '../data/artists.json';
+const label = { instagram: 'Instagram', tiktok: 'TikTok', soundcloud: 'SoundCloud', bookings: 'Bookings' };
+---
+<Base title="Artists" description="The No Days Off Records roster.">
+  <h2>Artists</h2>
+  {artists.map((a) => (
+    <article class="artist" id={a.slug}>
+      <img src={a.photo} alt={`${a.name}`} width="480" height="480" loading="lazy" />
+      <div>
+        <h3>{a.name}</h3>
+        {a.city && <p class="kicker">{a.city}</p>}
+        <p>{a.bio}</p>
+        <div class="btns">{Object.entries(a.links ?? {}).map(([k, url]) => <a class={k === 'bookings' ? 'btn primary' : 'btn'} href={url}>{label[k] ?? k}</a>)}</div>
+      </div>
+    </article>
+  ))}
+</Base>
+<style>
+  .artist { display: grid; grid-template-columns: minmax(0, 360px) 1fr; gap: 32px; align-items: start; margin-bottom: 48px; }
+  .artist img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .artist h3 { font-size: clamp(36px, 6vw, 56px); }
+  .artist p { line-height: 1.6; max-width: 60ch; }
+  @media (max-width: 720px) { .artist { grid-template-columns: 1fr; } }
+</style>
