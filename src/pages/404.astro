@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="This page doesn't exist on No Days Off Records.">
+  <section class="nf">
+    <h1>Off the <span class="accent">clock.</span></h1>
+    <p class="kicker">This page doesn't exist (error 404). It may have moved, or the link has a typo.</p>
+    <div class="btns">
+      <a class="btn primary" href="/">Go to the home page</a>
+      <a class="btn" href="/releases/">See the releases</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { padding: 96px 0 48px; }
+  h1 { font-size: clamp(48px, 10vw, 120px); }
+</style>

@@ -118,6 +118,7 @@ const nextLine = next ? `${next.cat}, out ${fmtDate(next.date)}` : latest ? `${l
   .timecard .btn { border-color: var(--bg-deep); }
   .timecard .btn:hover { background: var(--bg-deep); color: var(--fg); }
   .timecard .btn.primary:hover { border-color: var(--bg-deep); }
+  .join :focus-visible { outline-color: var(--bg-deep); } /* the red ring vanishes on the red panel */
 
   .feature { display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 40px; align-items: center; margin-top: 96px; }
   .feature img { width: 100%; aspect-ratio: 1; object-fit: cover; }

@@ -4,7 +4,8 @@
   --bg-deep: #000000; /* the logo's black */
   --fg: #f4f4f4;
   --accent: #da423c;
-  --on-accent: #f4f4f4;
+  --on-accent: #000000; /* white on the red is 3.96:1, black is 4.83:1 */
+  --accent-text: #e86a64; /* small red text on --bg (5.24:1); headings keep --accent */
   --muted: #a8a8a8;
   --raised: #262626;
   --line: #333333;
