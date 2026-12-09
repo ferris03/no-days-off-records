@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="Privacy" description="How No Days Off Records handles your information.">
+  <article class="legal">
+    <h2>Privacy</h2>
+    <p class="small">Last updated December 9, 2026</p>
+
+    <p class="lead">The short version: this site has no accounts, no forms, no analytics, no ads, and it sets no cookies of its own. The only personal information we get is what you choose to email us.</p>
+
+    <h3>What we collect</h3>
+    <p>When you email us, for example to send a demo, we get your email address and whatever you put in the message: usually your artist name, city, music links and social handles. We use it to listen to your music and reply to you. Nothing else.</p>
+    <p>We don't sell or rent your information, we don't use it for advertising, and we won't add you to a mailing list unless you ask to join one.</p>
+    <p>We keep demo emails only as long as we need them to consider your music and stay in touch about it. Ask and we'll delete yours.</p>
+
+    <h3>Services that see your visit</h3>
+    <p>Like any website, a few outside services are involved in showing you this one. Each follows its own privacy policy.</p>
+    <ul>
+      <li><strong>GitHub Pages</strong> hosts the site. It logs basic visit data such as your IP address for security. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a></li>
+      <li><strong>Google Fonts</strong> supplies the site's typefaces, so your browser downloads them from Google, which sees your IP address. <a href="https://policies.google.com/privacy">Google's privacy policy</a></li>
+      <li><strong>SoundCloud</strong> players appear on the radio and release pages. When a player loads, SoundCloud may set its own cookies. <a href="https://soundcloud.com/pages/cookies">SoundCloud's cookie policy</a></li>
+    </ul>
+    <p>Links to Instagram, TikTok, Discord, SoundCloud and music stores take you to those services, where their policies apply.</p>
+
+    <h3>Cookies</h3>
+    <p>We don't set any cookies. The SoundCloud players above may set theirs. You can block or delete cookies in your browser settings and the site will still work.</p>
+
+    <h3>Children</h3>
+    <p>This site isn't directed to children under 13, and we don't knowingly collect information from them. If you think a child has emailed us, tell us and we'll delete it.</p>
+
+    <h3>Your choices</h3>
+    <p>You can ask us what we have about you, ask us to correct it, or ask us to delete it, wherever you live. Email <a href={`mailto:${site.email}`}>{site.email}</a> and we'll answer within 30 days.</p>
+
+    <h3>Changes and contact</h3>
+    <p>If this policy changes, we'll update it here and change the date at the top. {site.name} is run from {site.city}. Questions go to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </article>
+</Base>
+<style>
+  .legal { max-width: 68ch; }
+  .legal h2 { margin-bottom: 8px; }
+  .legal h3 { margin: 48px 0 12px; }
+  .lead { font-size: 18px; margin-top: 32px; }
+  .legal ul { padding-left: 22px; line-height: 1.7; }
+  .legal li { margin-bottom: 10px; }
+</style>

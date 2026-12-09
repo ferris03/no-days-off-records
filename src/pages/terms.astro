@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="Terms" description="Terms for using the No Days Off Records site and sending demos.">
+  <article class="legal">
+    <h2>Terms</h2>
+    <p class="small">Last updated December 9, 2026</p>
+
+    <p class="lead">By using this site or sending us a demo, you agree to these terms. They're written to be read, so please do.</p>
+
+    <h3>Music, artwork and names</h3>
+    <p>The music, artwork, photos, logos and text on this site belong to {site.name} or to the artists and creators who made them. You're welcome to listen, share links and post about releases. Don't copy, re-upload, sell or use any of it in your own work without written permission.</p>
+
+    <h3 id="demos">Sending demos</h3>
+    <ul>
+      <li><strong>You keep your rights.</strong> Sending a demo doesn't give us any ownership of your music.</li>
+      <li><strong>Only send what's yours.</strong> By sending a demo you confirm it's your original work and that you have the rights to everything in it, including any samples.</li>
+      <li><strong>No deal until it's signed.</strong> Sending a demo doesn't create an agreement or oblige us to reply, sign or release anything. A release only happens under a written agreement signed by both sides.</li>
+      <li><strong>Similar music happens.</strong> We hear a lot of music and make our own. We may already be working on, or later release, music that sounds like yours. That doesn't give you any claim to it, and we can't treat demos as confidential.</li>
+    </ul>
+
+    <h3>Other sites</h3>
+    <p>We link to streaming services, stores and social platforms we don't control. Their terms apply when you use them.</p>
+
+    <h3>Copyright complaints</h3>
+    <p>If you think something on this site uses your work without permission, email <a href={`mailto:${site.email}`}>{site.email}</a> with what it is, where it appears, and how to reach you. We'll look into it and take it down if we need to.</p>
+
+    <h3>Accessibility</h3>
+    <p>We aim to meet WCAG 2.2 level AA so the site works with screen readers, keyboards and zoom. If anything is hard to use, email us and we'll fix it.</p>
+
+    <h3>The legal part</h3>
+    <p>The site is provided as it is, without warranties. Release dates, events and links can change. To the extent the law allows, {site.name} isn't liable for losses that come from using the site. These terms are governed by the laws of Texas, and any dispute goes to the courts of Dallas County, Texas.</p>
+
+    <h3>Changes and contact</h3>
+    <p>If these terms change, we'll update them here and change the date at the top. Questions go to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </article>
+</Base>
+<style>
+  .legal { max-width: 68ch; }
+  .legal h2 { margin-bottom: 8px; }
+  .legal h3 { margin: 48px 0 12px; scroll-margin-top: 96px; }
+  .lead { font-size: 18px; margin-top: 32px; }
+  .legal ul { padding-left: 22px; line-height: 1.7; }
+  .legal li { margin-bottom: 10px; }
+</style>

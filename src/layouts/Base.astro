@@ -44,7 +44,8 @@ const here = Astro.url.pathname;
       <a href={site.social.discord}>Discord</a>
       <a href={`mailto:${site.email}`}>{site.email}</a>
     </div>
-    <p class="small">© {new Date().getFullYear()} {site.name} LLC</p>
+    <!-- Add "LLC" back after the Texas filing is approved; claiming it before then is misrepresenting the business. -->
+    <p class="small">© {new Date().getFullYear()} {site.name} · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
   </footer>
 </body>
 </html>
